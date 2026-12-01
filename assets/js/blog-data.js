@@ -18,7 +18,7 @@
     {
       id: 'e2', date: '2011-03-05', time: '7:40 AM', title: 'review: CLOUDREST adaptive memory foam pillow',
       loc: "Medlin's Home Goods, 9th St", mood: 'rested', listen: 'morning radio', labels: ['reviews'], rating: 4,
-      photo: { scene: 'pillow', stamp: "'11 03 05 07:38", seed: 4 },
+      photo: { img: 'e2-pillow', scene: 'pillow', stamp: "'11 03 05 07:38", seed: 4 },
       body: P => `
 <p>$34.99 on sale. it's good! firm but gives. the "adaptive" part is real: by morning it had a perfect dent in <span data-m="m_dent">the shape of my head.</span></p>
 <p>the only weird thing is the first night it smelled like someone else's hair. not bad. just someone else's. the box says that's "off-gassing" and it goes away.</p>
@@ -39,7 +39,7 @@
     {
       id: 'e4', date: '2011-03-19', time: '6:30 PM', title: "review: Halvorsen's Deli (9th & Ash)",
       loc: "Halvorsen's, window seat", mood: 'fine', listen: 'deli tv', labels: ['reviews', 'the man'], rating: 3,
-      photo: { scene: 'street', stamp: "'11 03 19 18:41", seed: 21, grows: true },
+      photo: { img: 'e4-street', n: 4, scene: 'street', stamp: "'11 03 19 18:41", seed: 21, grows: true },
       body: P => `
 <p>turkey on rye, pickle, coffee. $7.25. the turkey was fine. the coffee was hot, and then cold very fast, like it had been somewhere colder than the room.</p>
 <p>there's a man at the bus stop across from my building. he was there when i walked in and he was there when i walked out. three buses came. he didn't get on any of them.</p>
@@ -53,7 +53,7 @@
     {
       id: 'e5', date: '2011-04-02', time: '11:58 PM', title: 'movie review: untitled VHS (left outside 4C)',
       loc: 'living room floor', mood: 'confused', listen: 'tape hiss', labels: ['reviews', 'the man', '4C'], rating: 2,
-      photo: { scene: 'vhs', stamp: '00:38:20', seed: 5, tint: [0.85, 0.95, 1.15] },
+      photo: { img: 'e5-vhs', scene: 'vhs', stamp: '00:38:20', seed: 5, tint: [0.85, 0.95, 1.15] },
       body: P => `
 <p>someone left a VHS outside my door. no box, no label, just a strip of masking tape that says FOR 4C. i still have my mom's old player so obviously i watched it.</p>
 <p>it's 41 minutes long. it's one shot of a kitchen. a man sits at the table eating something slowly. you can't see what. you can hear it though. it sounds like celery, but wetter.</p>
@@ -65,7 +65,7 @@
     {
       id: 'e6', date: '2011-04-17', time: '2:20 AM', title: 'the knocking (and the fifth floor)',
       loc: 'bathroom floor', mood: 'awake', listen: 'the wall', labels: ['4C'],
-      photo: { scene: 'elevator', stamp: "'11 04 17 09:12", seed: 6 },
+      photo: { img: 'e6-elevator', scene: 'elevator', stamp: "'11 04 17 09:12", seed: 6 },
       body: P => `
 <p>knocking inside the wall between the bathroom and the bedroom. three knocks. a pause. three knocks. it's not the radiator, the radiator is on the other side.</p>
 <p>i called the super this morning. he said that's an exterior wall. there's nothing in it but brick, and then outside.</p>
@@ -87,7 +87,7 @@
     {
       id: 'e8', date: '2011-05-21', time: '1:15 PM', title: "review: Aunt Pell's Overnight Gum Cream (free sample)",
       loc: 'kitchen counter', mood: 'smiley', listen: 'nothing', labels: ['reviews', 'teeth'], rating: 5,
-      photo: { scene: 'tin', stamp: "'11 05 21 13:02", seed: 8 },
+      photo: { img: 'e8-tin', scene: 'tin', stamp: "'11 05 21 13:02", seed: 8 },
       body: P => `
 <p>found a sample in my mailbox. little pink tin, no barcode. "for a fuller smile by morning." apply to the gums before bed.</p>
 <p>honestly? five stars. it tastes like milk and pennies. it tingles. when i woke up my teeth felt loose, but in a good way. like they're excited. like they're making room.</p>
@@ -101,7 +101,7 @@
     {
       id: 'e9', date: '2011-06-09', time: '7:02 AM', title: 'something under the door',
       loc: 'front door', mood: '', listen: '', labels: ['teeth', '4C'],
-      photo: { scene: 'teeth', stamp: "'11 06 09 07:03", seed: 9, grows: true },
+      photo: { img: 'e9-teeth', n: 3, scene: 'teeth', stamp: "'11 06 09 07:03", seed: 9, grows: true },
       body: P => `
 <p>there were teeth under my door this morning. six of them, in a row, all facing in. small and round and white like milk. baby teeth.</p>
 <p>they aren't mine. i have all of mine, i checked. i counted thirty-two.</p>
@@ -112,7 +112,7 @@
     {
       id: 'e10', date: '2011-07-01', time: '12:40 AM', title: 'it has a face (sort of)',
       loc: 'behind the couch', mood: 'please', listen: 'the hallway', labels: ['the man', 'teeth'],
-      photo: { scene: 'hallway', stamp: "'11 07 01 00:31", seed: 10, prox: 0.72, peephole: true },
+      photo: { img: 'e10-peephole', scene: 'hallway', stamp: "'11 07 01 00:31", seed: 10, prox: 0.72, peephole: true },
       body: P => `
 <p>knock at the door. 12:31. i looked through the peephole.</p>
 <p>it's the man from the bus stop. up close he's very tall, taller than the door, so he has to bend his neck to fit in the peephole. his neck bends more than necks do.</p>
@@ -129,7 +129,7 @@
     {
       id: 'e11', date: '2011-07-22', time: '9:09 PM', title: 'review: SOFTEN™ ("for the body that wants to be somewhere else")',
       loc: 'kitchen table', mood: 'watched', listen: 'the jar', labels: ['reviews'], rating: 1, clue: true,
-      photo: { scene: 'jar', stamp: "'11 07 22 21:04", seed: 11, grows: true },
+      photo: { img: 'e11-jar', scene: 'jar', stamp: "'11 07 22 21:04", seed: 11, grows: true },
       body: P => `
 <p>this showed up in a box with my name on it. not my username. my name. i never ordered it. i've never told anyone my name online, i've been so careful.</p>
 <p>inside: one jar, beige, heavy, no ingredients. the label just says HOME. it was warm when it arrived. it's been warm for nine days. i haven't opened it. sometimes the lid lifts a little, like a chest.</p>
@@ -187,7 +187,7 @@ item 3 of 3 ...... ▓▓▓▓▓▓▓▓▓▓ ...... $0.00
     {
       id: 'e15', date: '2012-02-02', time: '5:50 AM', title: 'review: my own teeth',
       loc: 'bathroom mirror', mood: 'full', listen: 'the tap', labels: ['reviews', 'teeth'], rating: 2, late: true,
-      photo: { scene: 'teeth', stamp: "'12 02 02 05:41", seed: 15, sink: true, prox: 0.4 },
+      photo: { img: 'e15-sink', scene: 'teeth', stamp: "'12 02 02 05:41", seed: 15, sink: true, prox: 0.4 },
       body: P => `
 <p>the gum cream worked. my smile is fuller.</p>
 <p>one of my front teeth has been loose since summer. this morning i pulled it. it came out with a small sound, almost like a word.</p>
@@ -199,7 +199,7 @@ item 3 of 3 ...... ▓▓▓▓▓▓▓▓▓▓ ...... $0.00
     {
       id: 'e16', date: '2012-06-21', time: '4:01 AM', title: 'longest day',
       loc: 'the corner of the ceiling', mood: '', listen: '', labels: ['4C', 'the man'], late: true,
-      photo: { scene: 'bed', stamp: "'12 06 21 03:58", seed: 16, awake: true, grows: true },
+      photo: { img: 'e16-bed', n: 3, scene: 'bed', stamp: "'12 06 21 03:58", seed: 16, awake: true, grows: true },
       body: P => `
 <p>there are pictures on my camera i didn't take. all of 4C. all from the corner of the ceiling, looking down at the bed. in every one i'm asleep.</p>
 <p>in the newest one i'm awake and looking straight up at the camera.</p>

@@ -58,6 +58,7 @@
   if (!V.name) $('#gateNameWrap').hidden = false;
   if (prior > 0) $('#gateNote').textContent = 'You closed it last time. It noticed. The candle is shorter now.';
   drawCandle($('#gateCandle'), 0, true);
+  Art.preload('assets/img/night-face.jpg');
 
   $('#gateForm').addEventListener('submit', e => {
     e.preventDefault();
@@ -84,7 +85,8 @@
     scrollTo(0, 0);
     Track.poke();
     buildMouth();
-    Art.face($('#face'));
+    Art.image($('#face'), 'assets/img/night-face.jpg', { w: 720, h: 960, grain: 22, vig: 0 })
+      .then(ok => { if (!ok) Art.face($('#face')); });
     requestAnimationFrame(frame);
     setInterval(tick, 1000);
     tick();
@@ -126,7 +128,7 @@
     const capMax = Math.max(0.55, 1 - N.breaches * 0.05);
     if (!N.ending && !N.lost) {
       if (idle < 1200) N.candle = Math.min(capMax, N.candle + 0.03);
-      else if (idle > 5500) N.candle = Math.max(0, N.candle - 0.0028 * (1 + N.breaches * 0.25));
+      else if (idle > (V.touch ? 8500 : 5500)) N.candle = Math.max(0, N.candle - 0.0028 * (1 + N.breaches * 0.25));
     }
     if (N.started && !N.lost && N.candle <= 0 && !N.outActive) candleOut();
     if (N.outActive && !N.lost && idle < 150 && performance.now() - N.outAt > 2600) relight();
@@ -135,7 +137,7 @@
     const centred = V.touch || N.lost;
     const tx = centred ? innerWidth / 2 : Track.px, ty = centred ? innerHeight * (N.lost ? 0.55 : 0.45) : Track.py;
     N.lx += (tx - N.lx) * (N.lost ? 0.03 : 0.18); N.ly += (ty - N.ly) * (N.lost ? 0.03 : 0.18);
-    const base = N.lost ? Math.min(innerWidth * 0.7, 420) : V.touch ? Math.min(innerWidth * 0.62, 330) : 270;
+    const base = N.lost ? Math.min(innerWidth * 0.7, 420) : V.touch ? Math.min(innerHeight * 0.42, 360) : 270;
     const jitter = (Math.random() - 0.5) * (6 + N.breaches * 3) + Math.sin(now / 140) * 4;
     const r = 70 + N.candle * base + jitter;
     html.style.setProperty('--r', r.toFixed(0) + 'px');
@@ -295,7 +297,7 @@
     t.type = 'button'; t.className = 'tooth';
     t.setAttribute('aria-label', 'tooth');
     t.style.transform = `rotate(${(Math.random() - 0.5) * 10}deg)`;
-    t.style.width = (17 + Math.random() * 7) + 'px';
+    if (!V.touch) t.style.width = (17 + Math.random() * 7) + 'px';
     t.addEventListener('click', () => countTooth(t));
     return t;
   }
@@ -456,6 +458,7 @@
     const inp = $('#nameIn');
     const target = V.nameOr;
     let i = 0, auto = 0, finished = false;
+    inp.value = ''; inp.readOnly = false;
     const push = () => {
       if (finished) return;
       if (i < target.length) { inp.value += target[i++]; A.ok && A.thump(A.now, 0.03, 300); }
@@ -470,8 +473,8 @@
     if (!V.touch) inp.focus({ preventScroll: true });
     // if you won't type it, it will
     setTimeout(async () => {
-      if (finished || i > 0) return;
-      note('It will type it for you.', 2600);
+      if (finished) return;
+      note(i > 0 ? 'Too slow. It will finish it for you.' : 'It will type it for you.', 2600);
       await moveCursorTo(inp, 1800);
       fcur.classList.add('press'); setTimeout(() => fcur.classList.remove('press'), 160);
       auto = setInterval(push, 260);

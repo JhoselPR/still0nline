@@ -603,16 +603,35 @@
   };
 
   function post(c, W, H, o) {
-    const id = c.getImageData(0, 0, W, H), px = id.data, cx = W / 2, cy = H / 2, md = Math.hypot(cx, cy);
-    const g = o.grain ?? 24, t = o.tint || [1.05, 1.0, 0.9];
+    let id;
+    try { id = c.getImageData(0, 0, W, H); } catch (e) { return; } // canvas is tainted when opened from file://
+    const px = id.data, cx = W / 2, cy = H / 2, md = Math.hypot(cx, cy);
+    const g = o.grain ?? 24, t = o.tint || [1.05, 1.0, 0.9], vig = o.vig ?? 0.7;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = (y * W + x) * 4, n = (Math.random() - 0.5) * g;
-      const v = 1 - Math.pow(Math.hypot(x - cx, y - cy) / md, 2) * 0.7;
+      const v = 1 - Math.pow(Math.hypot(x - cx, y - cy) / md, 2) * vig;
       px[i] = (px[i] * t[0] + n) * v;
       px[i + 1] = (px[i + 1] * t[1] + n) * v;
       px[i + 2] = (px[i + 2] * t[2] + n + (Math.random() - 0.5) * 10) * v;
     }
     c.putImageData(id, 0, 0);
+  }
+  function stamp(c, W, H, text) {
+    c.font = 'bold ' + Math.round(H / 19) + 'px "Courier New", monospace'; c.textAlign = 'right';
+    c.fillStyle = 'rgba(255,145,35,.92)'; c.shadowColor = 'rgba(255,80,0,.7)'; c.shadowBlur = 3;
+    c.fillText(text, W - Math.round(W / 32), H - Math.round(H / 24)); c.shadowBlur = 0;
+  }
+  const imgCache = {};
+  function loadImg(src) {
+    if (!imgCache[src]) {
+      imgCache[src] = new Promise((res, rej) => {
+        const i = new Image();
+        i.decoding = 'async';
+        i.onload = () => res(i); i.onerror = rej;
+        i.src = src;
+      });
+    }
+    return imgCache[src];
   }
 
   const Art = {
@@ -621,12 +640,28 @@
       const r = U.rng(o.seed || 11);
       c.save(); (SCENES[scene] || SCENES.hallway)(c, W, H, r, U.clamp(o.prox || 0), o); c.restore();
       post(c, W, H, o);
-      if (o.stamp) {
-        c.font = 'bold ' + Math.round(H / 19) + 'px "Courier New", monospace'; c.textAlign = 'right';
-        c.fillStyle = 'rgba(255,145,35,.92)'; c.shadowColor = 'rgba(255,80,0,.7)'; c.shadowBlur = 3;
-        c.fillText(o.stamp, W - 10, H - 10); c.shadowBlur = 0;
-      }
+      if (o.stamp) stamp(c, W, H, o.stamp);
     },
+    /* a real photo, roughed up the same way. resolves false if it can't load, so callers can fall back */
+    image(cv, src, o = {}) {
+      return loadImg(src).then(img => {
+        const iw = img.naturalWidth, ih = img.naturalHeight;
+        const W = cv.width = o.w || iw, H = cv.height = o.h || Math.round(W * ih / iw), c = cv.getContext('2d');
+        const dr = W / H, sr = iw / ih;
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (sr > dr) { sw = ih * dr; sx = U.clamp((o.focusX ?? 0.5) * iw - sw / 2, 0, iw - sw); }
+        else { sh = iw / dr; sy = U.clamp((o.focusY ?? 0.5) * ih - sh * 0.55, 0, ih - sh); }
+        c.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+        if (o.osd) {
+          c.font = 'bold ' + Math.round(H / 17) + 'px "Courier New", monospace'; c.textAlign = 'left';
+          c.fillStyle = 'rgba(235,240,255,.9)'; c.fillText(o.osd, Math.round(W / 22), Math.round(H / 10));
+        }
+        post(c, W, H, { grain: o.grain ?? 14, tint: [1, 1, 1], vig: o.vig ?? 0.2 });
+        if (o.stamp) stamp(c, W, H, o.stamp);
+        return true;
+      }).catch(() => false);
+    },
+    preload(src) { return loadImg(src).catch(() => null); },
     /* the face: a photocopy of a photocopy of a face */
     face(cv, o = {}) {
       const W = cv.width = o.w || 360, H = cv.height = o.h || 460, c = cv.getContext('2d');

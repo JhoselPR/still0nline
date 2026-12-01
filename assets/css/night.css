@@ -60,6 +60,7 @@ p { margin: 0 0 1em; }
   position: fixed; left: 50%; top: 50%; z-index: 30; transform: translate(-50%, -50%);
   width: min(86vw, 520px); text-align: center; font-size: 1.35em; line-height: 1.35; font-style: italic;
   color: #e2d8c6; text-shadow: 0 0 18px #000, 0 0 4px #000; pointer-events: none; opacity: 0; transition: opacity 1.2s;
+  padding: 28px 22px; border-radius: 50%; background: radial-gradient(ellipse closest-side, rgba(0,0,0,.92) 55%, rgba(0,0,0,0));
 }
 #note.on { opacity: 1; }
 #typed { position: fixed; left: 0; right: 0; bottom: 56px; z-index: 30; text-align: center; font: 30px "VT323", monospace; color: var(--red); letter-spacing: .25em; pointer-events: none; text-shadow: 0 0 10px rgba(154,36,24,.5); }
@@ -184,7 +185,8 @@ html.lost, html.lost * { cursor: none !important; }
   body { font-size: 19px; }
   #page { padding: 26vh 18px 70vh; }
   h1 { font-size: 1.95em; }
-  .tooth { width: 17px; height: 21px; }
+  .tooth { width: 21px !important; height: 26px; }
+  .gum { gap: 4px; padding: 8px 6px; }
   .mouth { padding: 18px 12px; }
   #clock { font-size: 22px; }
 }

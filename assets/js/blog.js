@@ -71,17 +71,25 @@
 </article>`;
   }
 
-  function renderPhoto(cv, cfg, prox) {
-    Art.photo(cv, cfg.scene, Object.assign({}, cfg, { prox }));
+  /* real photos live in assets/img; the canvas drawing stays as the fallback */
+  const IMG = 'assets/img/';
+  const photoSrc = (cfg, v) => IMG + cfg.img + (cfg.n ? '-' + Math.min(v, cfg.n - 1) : '') + '.jpg';
+  function renderPhoto(rec) {
+    const cfg = rec.cfg, tok = rec.tok = (rec.tok || 0) + 1;
+    const drawn = () => Art.photo(rec.canvas, cfg.scene, Object.assign({}, cfg, { prox: rec.prox }));
+    if (!cfg.img) return drawn();
+    Art.image(rec.canvas, photoSrc(cfg, rec.variant), { w: 640, h: 480, stamp: cfg.stamp, osd: cfg.scene === 'vhs' ? 'PLAY ▶' : '' })
+      .then(ok => { if (!ok && rec.tok === tok) drawn(); });
+    if (cfg.n && rec.variant + 1 < cfg.n) Art.preload(photoSrc(cfg, rec.variant + 1));
   }
   function mountPhotos(scope) {
     $$('canvas[data-photo]', scope).forEach(cv => {
       const e = ENTRIES.find(x => x.id === cv.dataset.photo);
       if (!e || cv._done) return;
       cv._done = true;
-      const rec = { canvas: cv, cfg: e.photo, views: 0, base: e.photo.prox || 0 };
+      const rec = { canvas: cv, cfg: e.photo, views: 0, variant: 0, base: e.photo.prox || 0, prox: e.photo.prox || 0 };
       photos.push(rec);
-      renderPhoto(cv, e.photo, rec.base);
+      renderPhoto(rec);
       photoIO.observe(cv);
     });
   }
@@ -123,17 +131,28 @@
     // guestbook
     renderGB();
     // avatar + header
-    Art.photo($('#avatar'), 'ceiling', { w: 96, h: 96, seed: 3, grain: 30 });
+    Art.image($('#avatar'), IMG + 'avatar-ceiling.jpg', { w: 192, h: 192, grain: 16, vig: 0.3 })
+      .then(ok => { if (!ok) Art.photo($('#avatar'), 'ceiling', { w: 96, h: 96, seed: 3, grain: 30 }); });
     drawHeader(0);
   }
   function setCounter(n) {
     $('#counter').innerHTML = String(n).padStart(7, '0').split('').map(d => `<span>${d}</span>`).join('');
   }
+  /* the header: he crosses the street as the log rots. focus = where he stands, as a fraction of the photo's height */
   let headerStep = -1;
+  const HEAD_FOCUS = [0.58, 0.62, 0.68, 0.755, 0.75];
+  for (let i = 0; i < 5; i++) Art.preload(IMG + 'header-street-' + i + '.jpg');
   function drawHeader(step) {
     if (step === headerStep) return;
     headerStep = step;
-    Art.photo($('#headPhoto'), 'street', { w: 640, h: 210, seed: 31, prox: [0, 0.18, 0.34, 0.52, 0.7][step], grain: 30, stamp: step >= 3 ? T.clock(new Date(), true) : '' });
+    const head = $('#head'), cv = $('#headPhoto');
+    const W = Math.min(1960, Math.round(head.clientWidth * Math.min(2, window.devicePixelRatio || 1)));
+    const H = Math.round(W * head.clientHeight / head.clientWidth);
+    const stampTxt = step >= 3 ? T.clock(new Date(), true) : '';
+    Art.image(cv, IMG + 'header-street-' + step + '.jpg', { w: W, h: H, focusY: HEAD_FOCUS[step], grain: 18, vig: 0.15, stamp: stampTxt })
+      .then(ok => {
+        if (!ok && headerStep === step) Art.photo(cv, 'street', { w: 640, h: 210, seed: 31, prox: [0, 0.18, 0.34, 0.52, 0.7][step], grain: 30, stamp: stampTxt });
+      });
   }
 
   function gbEntries() { return GUESTBOOK.concat(S.get('gb', [])); }
@@ -250,7 +269,12 @@
       if (en.isIntersecting) {
         rec.views++;
         // the figure is a little closer every time you come back to it
-        if (rec.cfg.grows && maxN >= 9 && rec.views > 1) renderPhoto(rec.canvas, rec.cfg, U.clamp(rec.base + (rec.views - 1) * 0.2, 0, 0.95));
+        if (rec.cfg.grows && maxN >= 9 && rec.views > 1) {
+          rec.prox = U.clamp(rec.base + (rec.views - 1) * 0.2, 0, 0.95);
+          const next = rec.cfg.n ? Math.min(rec.views - 1, rec.cfg.n - 1) : 0;
+          // a single real photo has nothing to grow into; only redraw when there's a new frame
+          if (!rec.cfg.img || next !== rec.variant) { rec.variant = next; renderPhoto(rec); }
+        }
       }
     });
   }, { threshold: 0.05 });
