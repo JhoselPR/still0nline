@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>r u l e s_for_the_night.htm</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/night.css">
+<link rel="stylesheet" href="assets/css/alert.css">
+</head>
+<body class="pre">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="wet" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.028" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap id="wetmap" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div id="gate">
+  <canvas id="gateCandle" width="80" height="140" aria-hidden="true"></canvas>
+  <p class="g1">It's dark here.</p>
+  <form id="gateForm" autocomplete="off">
+    <label id="gateNameWrap" hidden>Whose candle is this?
+      <input id="gateName" maxlength="32" spellcheck="false">
+    </label>
+    <button type="submit" id="lightBtn">Light the candle</button>
+  </form>
+  <p class="g3" id="gateNote"></p>
+  <p class="g2">Sound on. Headphones are better.<br>This page has flickering light and disturbing images.</p>
+</div>
+
+<canvas id="face" aria-hidden="true"></canvas>
+
+<main id="page">
+  <section class="s intro" data-s="intro">
+    <p class="kicker">copied out by 4C, for whoever is next</p>
+    <h1>How to survive the night you are visited</h1>
+    <p class="for">For <span data-v="name"></span>, in <span data-v="city"></span>. It is <span data-v="time"></span> where you are.</p>
+    <p>If you are reading this, someone said its name and it turned around. It is facing you now.</p>
+    <p>That's alright. Tonight it only wants to be let in, and it can't come in unless you let it.</p>
+    <p>Read all the way down. Don't skip. It knows when you skip.</p>
+    <p>Morning is at six. For you, that's <span data-v="untilMorning"></span> from now.</p>
+  </section>
+
+  <section class="s rule" data-s="r1">
+    <h2><span class="n">I.</span> <span class="rt" data-later="Let the candle go out.">Keep the candle lit.</span></h2>
+    <p>The candle is in the corner. It burns on movement: your hand, your mouse, your finger. When you stop, it starts to go out.</p>
+    <p>It doesn't like the light. Nobody knows why. Maybe it's shy.</p>
+    <p>You'll notice you can only read what the candle reaches. That's normal. That's what a candle is.</p>
+  </section>
+
+  <section class="s rule" data-s="r2">
+    <h2><span class="n">II.</span> <span class="rt" data-later="Look behind you.">Don't look behind you.</span></h2>
+    <p>Behind you is everything you've already read. Don't scroll back up. Not even a little. Not to check a rule. You won't need to check. You'll remember.</p>
+    <p>If you feel something reading over your shoulder, that's fine. Let it read. Just don't turn around to see how far it's gotten.</p>
+  </section>
+
+  <section class="s rule" data-s="r3">
+    <h2><span class="n">III.</span> <span class="rt" data-later="There is no clock.">Keep checking the clock.</span></h2>
+    <p>The clock in the top corner shows your time. As long as it shows your time, you are still where you think you are.</p>
+    <p>If it ever stops, or shows 3:33, don't read the next rule out loud.</p>
+  </section>
+
+  <section class="s rule" data-s="r4">
+    <h2><span class="n">IV.</span> <span class="rt" data-later="Answer.">Don't answer to your name.</span></h2>
+    <p>It will try your name. It's very good at voices. It sounds like whoever used to call you in for dinner.</p>
+    <p>It will ask you something. Every answer is an answer. Even "who's there?" Even "no." The only thing that isn't an answer is nothing.</p>
+    <p>So say nothing. Wait. It gets bored.</p>
+  </section>
+
+  <section class="s rule" data-s="r5">
+    <h2><span class="n">V.</span> <span class="rt" data-later="Count your own.">Count its teeth.</span></h2>
+    <p>If you see its mouth, count the teeth. Touch each one as you count. If there are twenty, it's a child, it's lost, and it will go home.</p>
+    <p>If there are more than twenty, stop counting before you finish.</p>
+    <div class="mouth" id="mouth">
+      <div class="gum upper" id="upper"></div>
+      <div class="throat"></div>
+      <div class="gum lower" id="lower"></div>
+    </div>
+    <p class="tally" id="tally" aria-live="polite">counted: 0</p>
+  </section>
+
+  <section class="s rule" data-s="r6">
+    <h2><span class="n">VI.</span> <span class="rt" data-later="Type.">Don't type.</span></h2>
+    <p>Your hands shouldn't make words tonight. Words are how it finds where you are. Keep your fingers off the keys until morning.</p>
+  </section>
+
+  <section class="s" data-s="expect">
+    <h2>Things that will happen (don't panic)</h2>
+    <ul class="expect">
+      <li>The rules will change. That doesn't mean you did something wrong. It means it's reading them too.</li>
+      <li>The page will scroll on its own. Let it.</li>
+      <li>Your cursor will go places you didn't send it.</li>
+      <li>It will use your things. Your <span data-v="device"></span>. Your <span data-v="browser"></span> window. <span data-v="battery"></span></li>
+      <li>You'll feel like you've been here longer than you have. You've been here <span data-v="elapsed"></span>.</li>
+      <li>You will want to look behind you. You've wanted to for a while.</li>
+    </ul>
+  </section>
+
+  <section class="s what" data-s="what" id="what">
+    <h2>What it is</h2>
+    <p>It isn't a ghost. Ghosts were people. It was never people. It just practices.</p>
+    <p>It wears what it learns. Every person who reads about it gives it a little more to wear: a voice, a walk, the way somebody holds a cup. It sews them on wrong. The voice comes out of the wrong part. The walk bends at places that don't bend.</p>
+    <p>Under the coat it is mostly mouth. Rows and rows of small round teeth, going back further than a body goes back, like looking down a well lined with knuckles.</p>
+    <p>Its skin is the color of the inside of a cheek. It is always a little wet, like it was just born, or just licked.</p>
+    <p>When it gets in, it doesn't hurt you. It fits itself into you, the way a hand fits a glove that was knitted for it a long time ago. That's why the teeth. They were always going to be yours.</p>
+    <p>4C says it doesn't feel like dying. It feels like being read.</p>
+  </section>
+
+  <section class="s updated" data-s="updated">
+    <h2>Updated rules</h2>
+    <p class="sys">this section was edited <span data-v="ago"></span></p>
+    <ol class="new-rules">
+      <li><span class="rt2" data-to="Let the candle go out. It's easier in the dark, for both of you.">Keep the candle lit.</span></li>
+      <li><span class="rt2" data-to="It isn't behind you. It's in front of you.">Don't look behind you.</span></li>
+      <li><span class="rt2" data-to="It's 3:33. It has always been 3:33.">Keep checking the clock.</span></li>
+      <li><span class="rt2" data-to="Answer to your name.">Don't answer to your name.</span></li>
+      <li><span class="rt2" data-to="Count your own teeth.">Count its teeth.</span></li>
+      <li><span class="rt2" data-to="Type your name.">Don't type.</span></li>
+    </ol>
+    <div class="namebox">
+      <label for="nameIn">Type your name to continue</label>
+      <input id="nameIn" autocomplete="off" spellcheck="false" autocapitalize="off">
+    </div>
+  </section>
+
+  <section class="s loss" data-s="loss">
+    <p class="sys">the rest of this page is not written by 4C.</p>
+    <pre id="file"></pre>
+    <div id="after"></div>
+  </section>
+</main>
+
+<div id="dark" aria-hidden="true"></div>
+
+<div id="hud" aria-hidden="true">
+  <div id="door">door: <b>locked</b></div>
+  <div id="clock">--:--:--</div>
+  <canvas id="candle" width="44" height="80"></canvas>
+  <div id="morning">morning in <b>--</b></div>
+</div>
+
+<div id="note" role="status" aria-live="polite"></div>
+<div id="typed" aria-hidden="true"></div>
+
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgBar" hidden>
+  <div class="dlg-box">
+    <div class="dlg-bar" id="dlgBar">message from the door</div>
+    <p id="dlgText"></p>
+    <div class="dlg-btns"><button type="button" id="dlgA"></button><button type="button" id="dlgB"></button></div>
+  </div>
+</div>
+
+<div id="final" aria-hidden="true"></div>
+<div id="blocker" hidden></div>
+<div id="fcursor" aria-hidden="true"></div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/alert.js"></script>
+<script src="assets/js/night.js"></script>
+</body>
+</html>

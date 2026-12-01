@@ -1,0 +1,80 @@
+/* still0nline — the broadcast: a CRT showing a civil alert from a station that shouldn't exist */
+body.alert, body.cut { margin: 0; background: #000; overflow: hidden; height: 100vh; cursor: none; }
+body.alert * { cursor: none; }
+
+#tv {
+  position: fixed; inset: 0; overflow: hidden; background: #000;
+  font-family: "VT323", "Courier New", monospace; color: #f2f2f2;
+  animation: jitter 7s steps(1) infinite;
+}
+.layer { position: absolute; inset: 0; }
+.layer[hidden] { display: none; }
+
+/* colour bars */
+#bars { display: grid; grid-template-rows: 67% 8% 25%; filter: saturate(.85) blur(.5px); }
+#bars > div { display: flex; }
+#bars i { flex: 1; }
+.bars-low i:first-child, .bars-low i:nth-child(2), .bars-low i:nth-child(3) { flex: 1.25; }
+.standby {
+  position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+  background: #000; color: #fff; padding: 8px 22px; font-size: clamp(22px, 4vw, 40px); letter-spacing: .08em;
+}
+
+/* alert screen */
+#eas { background: #05060a; padding: 4vh 6vw 0; display: flex; flex-direction: column; }
+.eas-head {
+  background: #b30d0d; color: #fff; font-size: clamp(30px, 6vw, 64px); line-height: 1; padding: 10px 18px 6px; letter-spacing: .06em;
+  text-shadow: 2px 0 rgba(0,255,255,.35), -2px 0 rgba(255,0,0,.45);
+}
+.blink { animation: blink 1s steps(1) infinite; }
+.eas-org { margin: 14px 0 0; font-size: clamp(18px, 2.6vw, 28px); color: #ffcc33; letter-spacing: .04em; }
+.eas-body {
+  flex: 1; overflow: hidden; margin: 2.5vh 0; font-size: clamp(22px, 3.3vw, 40px); line-height: 1.15;
+  text-shadow: 1.5px 0 rgba(255,0,0,.4), -1.5px 0 rgba(0,200,255,.35), 0 0 8px rgba(255,255,255,.25);
+}
+.eas-body p { margin: 0 0 .7em; }
+.crawl { height: 46px; margin: 0 -6vw; background: #f2f2f2; color: #000; overflow: hidden; white-space: nowrap; display: flex; align-items: center; font-size: 30px; }
+.crawl span { display: inline-block; padding-left: 100%; animation: crawl 70s linear infinite; }
+
+/* the list */
+#list { background: #00122e; padding: 5vh 6vw; }
+.list-head { font-size: clamp(26px, 4.5vw, 48px); color: #ffcc33; border-bottom: 3px solid #ffcc33; padding-bottom: 6px; letter-spacing: .05em; }
+.list-roll { position: absolute; left: 6vw; right: 6vw; top: calc(5vh + 80px); bottom: 5vh; overflow: hidden; }
+#roll { transform: translateY(100%); }
+#roll.go { transition: transform 14s linear; transform: translateY(calc(-100% + 60vh)); }
+.row { display: grid; grid-template-columns: 1.3fr 1fr .9fr; gap: 12px; font-size: clamp(20px, 3vw, 34px); padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+.row span:last-child { text-align: right; color: #ff6b5a; }
+.row.you { background: #b30d0d; color: #fff; padding: 6px 8px; margin-top: 18px; animation: blink 1.2s steps(1) infinite; }
+.row.you span:last-child { color: #fff; }
+
+/* the end of it */
+#last { background: #000; display: grid; place-content: center; text-align: center; }
+#last .l1 { margin: 0; font-size: clamp(40px, 10vw, 140px); line-height: .95; letter-spacing: .02em; color: #fff;
+  text-shadow: 4px 0 rgba(255,0,0,.55), -4px 0 rgba(0,220,255,.45); animation: tear 3.2s steps(1) infinite; }
+#last .l2 { margin: 24px 0 0; font-size: clamp(22px, 3.4vw, 40px); color: #b30d0d; }
+
+/* crt */
+#snow { width: 100%; height: 100%; image-rendering: pixelated; opacity: .08; pointer-events: none; mix-blend-mode: screen; }
+.scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 2px, transparent 2px 4px); }
+.vign { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.75) 100%); }
+.track { position: absolute; left: 0; right: 0; height: 9vh; top: -10vh; pointer-events: none;
+  background: linear-gradient(transparent, rgba(255,255,255,.07) 40%, rgba(255,255,255,.12) 50%, transparent);
+  animation: track 9s linear infinite; }
+
+#end { position: fixed; right: 18px; bottom: 14px; font: 13px "Courier New", monospace; }
+#end a { color: #3a3a3a; text-decoration: none; animation: blink 2.4s steps(1) infinite; cursor: pointer; }
+#end a:focus-visible { outline: 1px dashed #555; }
+
+/* direct visit gate */
+#tune { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; color: #bbb; font: 28px "VT323", "Courier New", monospace; background: #000; }
+#tune small { display: block; font-size: 18px; color: #555; margin-top: 10px; }
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes crawl { to { transform: translateX(-100%); } }
+@keyframes track { to { top: 110vh; } }
+@keyframes jitter { 0%, 100% { transform: none; } 31% { transform: translate(1px, -1px); } 32% { transform: none; } 67% { transform: translate(-2px, 1px) skewX(.4deg); } 68% { transform: none; } }
+@keyframes tear { 0%, 100% { clip-path: none; transform: none; } 47% { clip-path: inset(40% 0 35% 0); transform: translateX(14px); } 48% { clip-path: none; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #tv, #last .l1, .track { animation: none; }
+}

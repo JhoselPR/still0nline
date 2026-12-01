@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>still0nline</title>
+<meta name="description" content="i'm writing everything down.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/blog.css">
+</head>
+<body>
+
+<div id="lhbar">
+  <span class="lh-logo">LogHouse</span>
+  <form class="lh-search" id="lhSearch" role="search">
+    <input type="search" placeholder="search this log" aria-label="Search this log">
+    <button type="submit">Search</button>
+  </form>
+  <span class="lh-links"><a href="#" id="nextLog">Next log »</a><a href="#" id="report">Report abuse</a></span>
+</div>
+
+<div id="outer">
+  <header id="head">
+    <canvas id="headPhoto" aria-hidden="true"></canvas>
+    <div class="head-text">
+      <h1><a href="./">still0nline</a></h1>
+      <p class="desc">i'm writing everything down. where i go, what i buy, what i dream. if something happens to me, it'll be here.</p>
+      <p class="status-top"><i class="dot"></i><span class="st">milkteeth_underthedoor was last online 14 years ago</span></p>
+    </div>
+  </header>
+
+  <div id="cols">
+    <main id="posts"></main>
+
+    <aside id="side">
+      <section class="widget" id="w-about">
+        <h3>About me</h3>
+        <canvas id="avatar" width="96" height="96" aria-hidden="true"></canvas>
+        <p class="uname"><a href="#" id="profileLink">milkteeth_underthedoor</a></p>
+        <p class="status"><i class="dot"></i><span class="st">last online 14 years ago</span></p>
+        <p class="small">Ostrander Court, unit 4C</p>
+        <p class="small">i don't put my name on things.</p>
+      </section>
+
+      <section class="widget" id="w-player">
+        <h3>Now playing</h3>
+        <div class="player">
+          <button id="playBtn" type="button" aria-label="Play">▶</button>
+          <div class="track"><span id="trackName">lullaby_for_4C.mid</span></div>
+          <span id="trackTime">0:00</span>
+        </div>
+        <p class="small">autoplay is off because it scared jen on the 2nd floor</p>
+      </section>
+
+      <section class="widget" id="w-gb">
+        <h3>Guestbook</h3>
+        <form id="gbForm" autocomplete="off">
+          <input id="gbName" placeholder="your name" maxlength="32" required aria-label="Your name">
+          <input id="gbMsg" placeholder="say hi" maxlength="120" aria-label="Message">
+          <button type="submit">Sign the guestbook</button>
+        </form>
+        <ul id="gbList"></ul>
+      </section>
+
+      <section class="widget">
+        <h3>Log archive</h3>
+        <ul id="archive"></ul>
+      </section>
+
+      <section class="widget">
+        <h3>Labels</h3>
+        <p id="labels"></p>
+      </section>
+
+      <section class="widget">
+        <h3>Followers (<span id="folCount">2</span>)</h3>
+        <div id="followers"></div>
+      </section>
+
+      <section class="widget" id="w-counter">
+        <h3>Visitors</h3>
+        <div id="counter" class="odometer" aria-label="visitor counter"></div>
+        <p class="small" id="counterNote">you are visitor number 1 since nov 2012</p>
+      </section>
+    </aside>
+  </div>
+
+  <footer id="foot">
+    <p>still0nline · theme: Minimal Grey (edited) · <a href="#" id="newer" aria-disabled="true">Newer posts</a> · Older posts</p>
+    <p>Powered by LogHouse. Logs that are not updated for 10 years are kept online forever.</p>
+  </footer>
+</div>
+
+<div id="ghost" aria-hidden="true"></div>
+<div id="whisper" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/blog-data.js"></script>
+<script src="assets/js/blog.js"></script>
+</body>
+</html>
