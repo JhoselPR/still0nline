@@ -12,6 +12,7 @@
 <p>ok so. new apartment, new log, new me. my therapist says i should "keep a record of my days" because i "lose time" and i "don't always remember coming home." fine. i'll write everything down. what i eat, what i buy, what i dream, where i am, what time it is. if it's on here, it happened.</p>
 <p>the apartment is 4C. fourth floor of four. it's nice. the radiator ticks like it's counting something. the window faces the street and the bus stop.</p>
 <p>i'm not putting my name on here. i don't know why. it just felt like the kind of thing you shouldn't give away for free.</p>
+<p>i'm calling it still0nline. if i'm posting, i'm still here.</p>
 <p>anyway. hello. if anyone reads this. <span data-m="m_hi">hi.</span></p>`,
       comments: [{ who: 'LogHouse', when: 'Mar 2, 2011', text: 'Welcome to LogHouse! Tip: add a profile picture and your real name so readers know who you are.' }]
     },
